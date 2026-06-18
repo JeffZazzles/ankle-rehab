@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Left Ankle Rehabilitation Plan</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to plan</a>
+
+    <header class="site-header">
+      <div class="header-inner">
+        <div class="header-copy">
+          <p class="kicker">Recurrent left ankle sprain</p>
+          <h1>Criterion-Based Rehabilitation Plan</h1>
+          <p class="lead">Progress according to milestones rather than the calendar. Start in Phase 1 while swelling, pain, range, and gait are still recovering.</p>
+        </div>
+
+        <div class="phase-visual" aria-hidden="true">
+          <svg viewBox="0 0 360 150" role="img">
+            <path class="visual-path" d="M30 108 C88 30 132 125 186 68 S280 24 330 96"></path>
+            <g class="visual-markers">
+              <circle cx="36" cy="103" r="10"></circle>
+              <circle cx="132" cy="105" r="10"></circle>
+              <circle cx="224" cy="56" r="10"></circle>
+              <circle cx="322" cy="91" r="10"></circle>
+            </g>
+            <g class="visual-foot">
+              <path d="M205 112c18-21 41-34 70-37 16-1 28 7 30 18 3 14-9 24-30 25-13 0-24-2-34-6-9-4-20-3-36 0z"></path>
+              <circle cx="283" cy="69" r="5"></circle>
+              <circle cx="296" cy="72" r="4"></circle>
+              <circle cx="307" cy="78" r="4"></circle>
+            </g>
+          </svg>
+        </div>
+      </div>
+    </header>
+
+    <nav class="quick-nav" aria-label="Plan sections">
+      <a href="#tracker">Tracker</a>
+      <a href="#safety">Safety</a>
+      <a href="#phases">Phases</a>
+      <a href="#running">Running</a>
+      <a href="#milestones">Milestones</a>
+    </nav>
+
+    <main id="main">
+      <section id="tracker" class="tracker-shell" aria-labelledby="tracker-title">
+        <div class="section-heading">
+          <p class="kicker">Daily activities</p>
+          <h2 id="tracker-title">Checklist</h2>
+        </div>
+
+        <div class="tracker-controls">
+          <label>
+            <span>Date</span>
+            <input id="track-date" type="date">
+          </label>
+          <label>
+            <span>Current phase</span>
+            <select id="phase-select">
+              <option value="phase1">Phase 1 - Protected movement</option>
+              <option value="phase2">Phase 2 - Range and foundational strength</option>
+              <option value="phase3">Phase 3 - Strength and proprioception</option>
+              <option value="phase4">Phase 4 - Running and agility</option>
+              <option value="prevention">Long-term prevention</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="tracker-summary">
+          <div>
+            <p class="summary-label">Completed</p>
+            <p id="progress-count" class="summary-value">0/0</p>
+          </div>
+          <div class="progress-track" aria-hidden="true">
+            <span id="progress-bar"></span>
+          </div>
+          <div class="tracker-actions">
+            <button id="mark-all" type="button">Mark All</button>
+            <button id="reset-day" type="button">Reset</button>
+            <button id="print-page" type="button">Print</button>
+          </div>
+        </div>
+
+        <div class="daily-metrics" aria-label="Daily notes">
+          <label>
+            <span>Pain</span>
+            <select id="pain-select">
+              <option value="">Not logged</option>
+              <option value="green">Green: 0-2/10</option>
+              <option value="yellow">Yellow: around 3/10</option>
+              <option value="red">Red: above 4/10 or sharp</option>
+            </select>
+          </label>
+          <label>
+            <span>Swelling</span>
+            <select id="swelling-select">
+              <option value="">Not logged</option>
+              <option value="none">None or minimal</option>
+              <option value="stable">Stable</option>
+              <option value="increased">Increased</option>
+            </select>
+          </label>
+          <label>
+            <span>Walking quality</span>
+            <select id="walk-select">
+              <option value="">Not logged</option>
+              <option value="normal">Normal or near-normal</option>
+              <option value="mild">Mild limp</option>
+              <option value="worse">Limp increased</option>
+            </select>
+          </label>
+        </div>
+
+        <div id="checklist" class="checklist" aria-live="polite"></div>
+
+        <label class="notes-field">
+          <span>Notes</span>
+          <textarea id="notes" rows="4" placeholder="Symptoms, changes, questions for PT"></textarea>
+        </label>
+        <p id="save-status" class="save-status" role="status">Saved locally</p>
+      </section>
+
+      <section id="safety" class="content-band safety-band" aria-labelledby="safety-title">
+        <div class="section-heading">
+          <p class="kicker">Stop and reassess</p>
+          <h2 id="safety-title">Safety Triggers</h2>
+        </div>
+        <div id="safety-list" class="alert-grid"></div>
+      </section>
+
+      <section id="rules" class="content-band" aria-labelledby="rules-title">
+        <div class="section-heading">
+          <p class="kicker">Load management</p>
+          <h2 id="rules-title">Pain and Loading Rules</h2>
+        </div>
+        <div id="rules-content"></div>
+      </section>
+
+      <section id="phases" class="content-band" aria-labelledby="phases-title">
+        <div class="section-heading">
+          <p class="kicker">Rehab phases</p>
+          <h2 id="phases-title">Progression Plan</h2>
+        </div>
+        <div id="phase-cards" class="phase-list"></div>
+      </section>
+
+      <section id="running" class="content-band" aria-labelledby="running-title">
+        <div class="section-heading">
+          <p class="kicker">Phase 4</p>
+          <h2 id="running-title">Running, Agility, and Gym Return</h2>
+        </div>
+        <div id="running-content"></div>
+      </section>
+
+      <section id="schedule" class="content-band" aria-labelledby="schedule-title">
+        <div class="section-heading">
+          <p class="kicker">Phases 2-3</p>
+          <h2 id="schedule-title">Weekly Sample Schedule</h2>
+        </div>
+        <div id="schedule-content"></div>
+      </section>
+
+      <section id="milestones" class="content-band" aria-labelledby="milestones-title">
+        <div class="section-heading">
+          <p class="kicker">Objective gates</p>
+          <h2 id="milestones-title">Milestone Summary</h2>
+        </div>
+        <div id="milestone-content"></div>
+      </section>
+
+      <section id="support" class="content-band" aria-labelledby="support-title">
+        <div class="section-heading">
+          <p class="kicker">External support</p>
+          <h2 id="support-title">Bracing, Taping, and Prevention</h2>
+        </div>
+        <div id="support-content"></div>
+      </section>
+
+      <section id="questions" class="content-band" aria-labelledby="questions-title">
+        <div class="section-heading">
+          <p class="kicker">Clinical follow-up</p>
+          <h2 id="questions-title">Questions for Doctor or Physical Therapist</h2>
+        </div>
+        <div id="questions-content"></div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p>Generated from Physical Therapy Plan.docx. This page is an organizer for the provided plan, not a substitute for professional medical care.</p>
+    </footer>
+
+    <script src="app.js"></script>
+  </body>
+</html>
